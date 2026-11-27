@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LA NEWS | WNBA UPDATE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Jost:ital,wght@1,800&display=swap">
+<style>
+:root{--bg:#fff;--fg:#0a0a0a;--mute:#6b6b6b;--line:#0a0a0a;--soft:#f0f0f0}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+/* Hide scrollbars while keeping scrolling functional */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.7}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+
+/* top bar */
+.top{background:#0a0a0a;color:#fff;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;max-width:1100px}
+.logo{display:flex;gap:6px;align-items:baseline;font-family:'Jost','Futura',system-ui,sans-serif;font-style:italic;font-weight:800;font-size:24px;line-height:1}
+.logo i{color:#9b9b97}.logo em{color:#fff;letter-spacing:.06em}
+.bar{width:2px;height:22px;background:rgba(255,255,255,.7)}
+.top b{font-family:'Jost','Futura',system-ui,sans-serif;font-style:italic;font-weight:800;letter-spacing:.16em;font-size:13px;text-transform:uppercase;white-space:nowrap}
+
+/* ticker */
+.tape{background:#fff;color:#0a0a0a;border-bottom:3px solid #0a0a0a;overflow:hidden;white-space:nowrap;font-family:'Archivo Black',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.tape div{display:inline-block;padding:9px 0;animation:tape 28s linear infinite}
+.tape span{margin:0 22px}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape div{animation:none}}
+
+/* hero */
+.hero{padding-top:34px}
+.tag{display:inline-block;background:#0a0a0a;color:#fff;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;transform:rotate(-2deg)}
+h1{font-family:'Archivo Black','Impact',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,8.2vw,74px);line-height:.98;letter-spacing:-.01em;margin:18px 0 16px;text-wrap:balance}
+h1 mark{background:#0a0a0a;color:#fff;padding:0 .14em}
+.by{font:500 13px 'Space Grotesk',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.by b{color:var(--fg)}
+.by .dot{width:5px;height:5px;background:var(--fg);border-radius:50%}
+
+/* pictures: hard black frame + offset shadow, full colour; first one big, the others medium */
+.ph{position:relative;background:#e4e4e4;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #0a0a0a;margin:30px 0 34px;overflow:hidden}
+.ph img{width:100%;height:auto}
+.ph.big{max-width:600px}
+.duo{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:28px;align-items:center;margin:30px 0}
+.duo .ph{margin:0}
+.duo blockquote,.duo p{margin:0}
+.duo.flip{grid-template-columns:minmax(0,1fr) minmax(0,270px)}
+@media (max-width:640px){.duo,.duo.flip{grid-template-columns:1fr;gap:22px}.duo .ph{max-width:300px}}
+.ph.fail{min-height:220px;display:grid;place-items:center}
+.ph.fail::after{content:attr(data-alt);font:400 22px 'Archivo Black',sans-serif;text-transform:uppercase;text-align:center;padding:20px}
+.ph figcaption{position:absolute;left:0;bottom:0;background:#0a0a0a;color:#fff;font:500 11px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px}
+
+/* article */
+article p{margin:0 0 1.15em}
+article>p:first-of-type::first-letter{font-family:'Archivo Black',sans-serif;float:left;font-size:4.4em;line-height:.82;padding:6px 10px 0 0}
+article a{font-weight:700;text-decoration:none;background:linear-gradient(#0a0a0a,#0a0a0a) 0 100%/100% 3px no-repeat;transition:background-size .2s,color .2s}
+article a:hover,article a:focus-visible{background-size:100% 100%;color:#fff;outline:none}
+article a::after{content:" ↗";font-size:.75em}
+h2.sec{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,4.6vw,34px);line-height:1.05;margin:46px 0 14px;display:flex;gap:12px;align-items:center}
+h2.sec::before{content:"";width:34px;height:12px;background:#0a0a0a;flex:none;transform:skew(-20deg)}
+blockquote{margin:26px 0;padding:18px 20px;border:3px solid #0a0a0a;border-left-width:14px;background:var(--soft);font:500 clamp(18px,3.4vw,23px)/1.35 'Space Grotesk',sans-serif}
+blockquote cite{display:block;margin-top:10px;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;font-style:normal}
+blockquote cite a{background:none}
+
+/* draft order */
+.order{list-style:none;margin:22px 0 10px;padding:0;border:3px solid #0a0a0a}
+.order li{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:2px solid #0a0a0a;font:700 16px 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.order li:last-child{border-bottom:0}
+.order .n{font:400 22px 'Archivo Black',sans-serif;width:34px}
+.order .via{font-weight:500;text-transform:none;letter-spacing:0;color:var(--mute);font-size:13px}
+.order li.one{background:#0a0a0a;color:#fff}.order li.one .n{color:#fff}
+.order li.la{background:var(--soft)}
+.order-h{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:28px}
+
+/* calendar page extras */
+.ph.c{margin-left:auto;margin-right:auto;max-width:620px;margin-bottom:34px}
+.kn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.kn div{border:3px solid #0a0a0a;padding:14px 12px 12px;box-shadow:5px 5px 0 #0a0a0a;background:#fff}
+.kn b{display:block;font:400 clamp(28px,5vw,44px)/1 'Archivo Black',sans-serif}
+.kn span{display:block;margin-top:6px;font:700 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.kn div:nth-child(even){background:#0a0a0a;color:#fff;box-shadow:5px 5px 0 #6b6b6b}.kn div:nth-child(even) span{color:#b8b8b8}
+@media (max-width:640px){.kn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* basketball court timeline */
+.pl-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 12px}
+.pl-h b{font:400 clamp(20px,3.4vw,28px)/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.pl-h span{background:#0a0a0a;color:#fff;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;transform:rotate(-3deg)}
+.court{position:relative;background:#17171a;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #0a0a0a;aspect-ratio:940/500;overflow:hidden;user-select:none;-webkit-user-select:none}
+.court svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+@media (max-width:640px){.court{aspect-ratio:1/1}}
+#ct .ln{fill:none;stroke:#fff;stroke-width:3;opacity:.85}
+#ct .wm{fill:none;stroke:#fff;stroke-width:2;opacity:.1;font:400 96px 'Archivo Black',sans-serif}
+#ct .rt{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round;opacity:.7}
+.sp{cursor:pointer;outline:none}
+.sp .r{fill:#17171a;stroke:#fff;stroke-width:3;stroke-dasharray:6 5;transition:fill .2s}
+.sp:hover .r{fill:#3a3a3e}
+.sp.on .r{fill:#fff;stroke-dasharray:none}
+.sp text{fill:#fff;text-anchor:middle;pointer-events:none}
+.sp .dn{font:400 22px 'Archivo Black',sans-serif}
+.sp .mn{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.sp.on .dn,.sp.on .mn{fill:#0a0a0a}
+.sp:focus-visible .r{stroke:#dadad9;stroke-width:5}
+#swish{fill:#fff;font:400 54px 'Archivo Black',sans-serif;text-anchor:middle;opacity:0;pointer-events:none;paint-order:stroke;stroke:#17171a;stroke-width:6px}
+#net{transform-box:fill-box;transform-origin:50% 0}
+#net.wig{animation:wig .7s ease-out}
+@keyframes wig{20%{transform:scaleX(1.25) scaleY(.8)}45%{transform:scaleX(.85) scaleY(1.2)}70%{transform:scaleX(1.1) scaleY(.95)}}
+.sb{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr) minmax(0,140px);margin-top:18px;background:#0a0a0a;color:#fff;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #6b6b6b}
+.sb>div{padding:14px 16px}
+.sb .d2{background:#fff;color:#0a0a0a;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.sb .d2 i{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.22em;text-transform:uppercase;font-style:normal}
+.sb .d2 b{font:400 clamp(44px,8vw,62px)/.95 'Archivo Black',sans-serif}
+.sb .info .bdg{display:inline-block;border:2px solid #fff;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:2px 8px}
+.sb .info h3{margin:8px 0 6px;font:400 clamp(18px,3vw,24px)/1.1 'Archivo Black',sans-serif;text-transform:uppercase}
+.sb .info p{margin:0;font:500 14px/1.45 'Space Grotesk',sans-serif;color:#dadad9}
+.sb .clk{text-align:center;display:flex;flex-direction:column;justify-content:center;border-left:2px dashed #555}
+.sb .clk small{font:700 10px/1.3 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b8b8b8}
+.sb .clk b{font:400 clamp(38px,7vw,52px)/1 'Archivo Black',sans-serif;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.sb{grid-template-columns:minmax(0,100px) minmax(0,1fr)}.sb .info{grid-column:1/-1;order:3;border-top:2px dashed #555}.sb .clk{border-left:0}}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0}
+.ctrl button{font:400 13px 'Archivo Black',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#0a0a0a;border:3px solid #0a0a0a;padding:10px 14px;cursor:pointer;box-shadow:4px 4px 0 #0a0a0a;transition:transform .12s,box-shadow .12s}
+.ctrl button:hover,.ctrl button:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0a0a0a;outline:none}
+.ctrl button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0a0a0a}
+.ctrl button.hot{background:#0a0a0a;color:#fff;box-shadow:4px 4px 0 #6b6b6b}
+.dots{display:flex;gap:8px;margin-left:auto}
+@media (max-width:640px){.dots{margin:6px 0 0;width:100%;justify-content:center}}
+.dots button{width:16px;height:16px;padding:0;border-radius:50%;box-shadow:none;border:3px solid #0a0a0a;background:#fff}
+.dots button.on{background:#0a0a0a;transform:scale(1.25)}
+.pl-hint{margin:14px 0 40px;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* polaroid photos */
+.pol{position:relative;background:#fff;border:3px solid #0a0a0a;padding:10px 10px 0;box-shadow:7px 7px 0 #0a0a0a;transform:rotate(var(--r,-2deg));margin:0;transition:transform .2s}
+.pol:hover{transform:rotate(0) scale(1.03)}
+.pol::before{content:"";position:absolute;top:-15px;left:50%;width:84px;height:26px;margin-left:-42px;background:#dadad9;border:2px solid #0a0a0a;transform:rotate(-4deg)}
+.pol img{width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;background:#e4e4e4}
+.pol figcaption{padding:10px 4px 12px;font:700 12px/1.3 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.pol figcaption .cr{display:block;margin-top:4px;font:500 10px/1.35 'Space Grotesk',sans-serif;letter-spacing:.04em;text-transform:none;color:#6b6b6b}
+.pol.fail{min-height:200px}
+.pol.fail::after{content:attr(data-alt);display:block;padding:70px 14px;text-align:center;font:400 18px 'Archivo Black',sans-serif;text-transform:uppercase}
+.pol.wide{max-width:640px;margin:40px auto 34px;--ar:16/10}
+.pol.fl{float:right;width:210px;margin:0 0 14px 20px}
+@media (max-width:640px){.pol.fl{float:none;width:min(260px,100%);margin:6px auto 18px}}
+.bd::after{content:"";display:block;clear:both}
+.ev{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);border:3px solid #0a0a0a;margin:26px 0;box-shadow:8px 8px 0 #0a0a0a}
+.ev .dt{background:#0a0a0a;color:#fff;text-align:center;padding:0 0 14px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px}
+.ev .mo{background:#fff;color:#0a0a0a;margin:10px 10px 0;padding:3px 0;font:400 14px 'Archivo Black',sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.ev .dy{font:400 clamp(54px,9vw,76px)/.95 'Archivo Black',sans-serif;margin-top:8px}
+.ev .rg{font:700 11px/1.3 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8b8b8;padding:0 8px}
+.ev .bd{padding:18px 22px 6px}
+.ev h3{margin:8px 0 12px;font:400 clamp(20px,3.2vw,27px)/1.08 'Archivo Black',sans-serif;text-transform:uppercase}
+.ev .bdg{display:inline-block;border:2px solid #0a0a0a;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:3px 9px}
+@media (max-width:640px){.ev{grid-template-columns:1fr}.ev .dt{flex-direction:row;align-items:center;justify-content:center;gap:14px;padding:10px}.ev .mo{margin:0}.ev .dy{margin:0;font-size:46px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.chips b{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-right:4px}
+.chips span{border:2px solid #0a0a0a;padding:3px 10px;font:700 13px 'Space Grotesk',sans-serif;background:#fff}
+.chips.r span{background:#0a0a0a;color:#fff}
+.fa-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 12px}
+.fa-tools button{font:400 13px 'Archivo Black',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#0a0a0a;border:3px solid #0a0a0a;padding:9px 14px;cursor:pointer}
+.fa-tools button.on{background:#0a0a0a;color:#fff;box-shadow:4px 4px 0 #6b6b6b}
+.fa-tools input{flex:1 1 180px;min-width:0;font:500 15px 'Space Grotesk',sans-serif;border:3px solid #0a0a0a;padding:9px 12px;background:#fff;color:#0a0a0a}
+.fa-tools input:focus-visible,.fa-tools button:focus-visible{outline:3px solid #6b6b6b;outline-offset:2px}
+.fa-cnt{margin:0 0 8px;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tbl{overflow-x:auto;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #0a0a0a;margin:0 0 30px;max-height:520px;overflow-y:auto}
+.tbl table{width:100%;border-collapse:collapse;font:500 15px/1.3 'Space Grotesk',sans-serif}
+.tbl th{position:sticky;top:0;background:#0a0a0a;color:#fff;text-align:left;font:400 12px 'Archivo Black',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 14px}
+.tbl td{padding:9px 14px;border-bottom:2px solid #0a0a0a}
+.tbl tr:nth-child(even) td{background:#f0f0f0}
+.tbl td.p span{display:inline-block;min-width:26px;text-align:center;background:#0a0a0a;color:#fff;font:700 12px 'Space Grotesk',sans-serif;padding:2px 6px}
+.tbl td.n{font-weight:700}
+.tbl td.n i{font-style:normal;margin-left:6px}
+.tbl .none{text-align:center;color:var(--mute);padding:22px}
+.ask{margin:6px 0 30px;font:400 clamp(20px,3.6vw,30px)/1.1 'Archivo Black',sans-serif;text-transform:uppercase}
+.ask mark{background:#0a0a0a;color:#fff;padding:0 .12em}
+.stamp{background:#0a0a0a;color:#fff;border:3px solid #0a0a0a;box-shadow:8px 8px 0 #6b6b6b;padding:26px 22px;margin:26px 0;transform:rotate(-1deg);font:400 clamp(30px,6.4vw,58px)/1.02 'Archivo Black',sans-serif;text-transform:uppercase}
+.stamp span{color:#dadad9}
+.src{margin:34px 0 0;padding-top:16px;border-top:2px dashed #0a0a0a;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:15px}
+.src b{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+
+/* more from LA NEWS */
+.more{background:#0a0a0a;color:#fff;margin-top:70px;padding:44px 0 60px}
+.more .wrap{max-width:1100px}
+.more h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(28px,6vw,52px);line-height:1;text-transform:uppercase;margin:0 0 26px}
+.more h2 span{color:#9b9b97;font-style:italic}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;color:#fff;text-decoration:none;border:2px solid #fff;background:#0a0a0a;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translate(-5px,-5px);box-shadow:8px 8px 0 #fff;outline:none}
+.card .im{aspect-ratio:4/3;background:#2a2a2a;overflow:hidden;border-bottom:2px solid #fff;display:grid;place-items:center}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im.fail::after{content:"LA NEWS";font:400 20px 'Archivo Black',sans-serif;color:#555;letter-spacing:.1em}
+.card .tx{padding:14px 14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font:400 19px/1.15 'Archivo Black',sans-serif;text-transform:uppercase;text-wrap:balance}
+.card time{margin-top:auto;font:500 11px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8b8b8;display:flex;justify-content:space-between;align-items:center}
+.card time::after{content:"↗";font-size:16px;color:#fff}
+.card.off{opacity:.55;pointer-events:none}
+.card.off time::after{content:""}
+/* footer */
+.ft{background:#1d1d1f;color:#fff;border-top:4px solid #fff;padding:0 0 26px;overflow:hidden}
+.ft .wrap{max-width:1100px}
+/* the spinning strip: bigger text, and LA bigger than the rest */
+.ft-tape{background:#fff;color:#0a0a0a;transform:rotate(-1.6deg);margin:38px -24px 0;overflow:hidden;white-space:nowrap;border:3px solid #0a0a0a;font:400 clamp(24px,5vw,44px) 'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.ft-tape .la{font-size:2.5em;line-height:.7;letter-spacing:-.02em}
+.ft-tape div{display:inline-block;padding:16px 0;animation:tape 26s linear infinite}
+.ft-tape span{margin:0 24px;vertical-align:middle}
+.ft-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:start}
+.ft h4{margin:0 0 6px;font:400 clamp(22px,3.6vw,32px)/1.05 'Archivo Black',sans-serif;text-transform:uppercase}
+.ft .sub{margin:0 0 20px;font:500 14px 'Space Grotesk',sans-serif;color:#a8a8a8;letter-spacing:.04em}
+.ft-links{list-style:none;margin:0;padding:0;border-top:3px solid #fff}
+.ft-links a{display:flex;align-items:center;gap:18px;padding:14px 8px;border-bottom:3px solid #fff;text-decoration:none;color:#fff;font:400 clamp(26px,6vw,50px)/1 'Archivo Black',sans-serif;text-transform:uppercase;transition:background .2s,color .2s,padding .2s}
+.ft-links small{font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.14em;color:#a8a8a8;width:28px;flex:none}
+.ft-links a::after{content:"↗";margin-left:auto;font-size:.7em;transition:transform .2s}
+.ft-links a:hover,.ft-links a:focus-visible{background:#fff;color:#0a0a0a;padding-left:22px;outline:none}
+.ft-links a:hover small{color:#555}
+.ft-links a:hover::after{transform:rotate(45deg)}
+.stk{display:flex;align-items:center;gap:14px;text-decoration:none;color:#0a0a0a;background:#fff;border:3px solid #fff;padding:12px 18px 12px 12px;margin-bottom:18px;box-shadow:6px 6px 0 #6b6b6b;transform:rotate(-2deg);transition:transform .18s,box-shadow .18s}
+.stk.b{transform:rotate(2deg);margin-left:22px}
+.stk:hover,.stk:focus-visible{transform:rotate(0) translate(-3px,-3px);box-shadow:10px 10px 0 #6b6b6b;outline:none}
+.stk i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0a0a0a;color:#fff;flex:none}
+.stk svg{width:28px;height:28px}
+.stk b{display:block;font:400 22px/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.stk small{display:block;margin-top:4px;font:500 13px 'Space Grotesk',sans-serif;color:#555}
+.stk::after{content:"↗";margin-left:auto;font:400 22px 'Archivo Black',sans-serif}
+.copy{margin-top:46px;padding-top:18px;border-top:2px dashed #555;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;font:500 12px 'Space Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a8a8a8}
+.copy .legal{flex:1 1 320px;max-width:640px;font-size:10.5px;line-height:1.55;letter-spacing:.03em;text-transform:none;color:#8a8a8a}
+.copy button{font:400 12px 'Archivo Black',sans-serif;letter-spacing:.1em;text-transform:uppercase;background:none;color:#fff;border:2px solid #fff;padding:8px 14px;cursor:pointer}
+.copy button:hover,.copy button:focus-visible{background:#fff;color:#0a0a0a;outline:none}
+/* about us */
+.ab{padding:58px 0 46px}
+.ab-tag{display:inline-block;background:#fff;color:#0a0a0a;font:400 13px 'Archivo Black',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;transform:rotate(-2deg);margin-bottom:12px}
+.ab h3{margin:0 0 26px;font:400 clamp(26px,5vw,44px)/1 'Archivo Black',sans-serif;text-transform:uppercase}
+.ab h3 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #fff}
+.ab-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+.ab-card{border:3px solid #fff;padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:6px 6px 0 #6b6b6b;height:100%}
+.ab-lang{align-self:flex-start;background:#fff;color:#0a0a0a;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px}
+.ab-w{font:400 clamp(60px,12vw,120px)/.85 'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.ab-card.la .ab-w{color:#dadad9}
+.ab-card.hp .ab-w{font-size:clamp(40px,8vw,78px)}
+.ab-def{margin:0;font:500 clamp(16px,2.3vw,20px)/1.4 'Space Grotesk',sans-serif;color:#e9e9e9}
+.ab-op{font:400 clamp(34px,7vw,64px)/1 'Archivo Black',sans-serif}
+.ab-main{margin-top:26px;background:#fff;color:#0a0a0a;border:3px solid #fff;padding:24px 24px 26px;box-shadow:8px 8px 0 #6b6b6b;transform:rotate(-1deg);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center}
+.ab-main .ab-w{font-size:clamp(44px,9vw,88px)}
+.ab-main .ab-w span{color:#8a8a88}
+.ab-main .ab-def{color:#0a0a0a;font-size:clamp(16px,2.4vw,21px);font-weight:700}
+.ab-main .ab-lang{background:#0a0a0a;color:#fff;grid-column:1/-1}
+@media (max-width:760px){.ab-eq{grid-template-columns:1fr}.ab-op{justify-self:center}.ab-main{grid-template-columns:1fr}}
+@media (max-width:760px){.ft-grid{grid-template-columns:1fr}.stk.b{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.ft-tape div{animation:none}}
+@media (max-width:520px){.logo{font-size:18px}.top b{font-size:10.5px;letter-spacing:.1em}.ph{box-shadow:5px 5px 0 #0a0a0a}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="logo" aria-label="LA NEWS"><i>LA</i><em>NEWS</em></span><i class="bar"></i><b>WNBA UPDATE</b></div></header>
+<div class="tape" aria-hidden="true"><div><span>Mark your calendar</span><span>★</span><span>Free agency Feb 4</span><span>★</span><span>Draft April 12</span><span>★</span><span>Season 31 tips May 7</span><span>★</span><span>50 games · 15 teams</span><span>★</span><span>Mark your calendar</span><span>★</span><span>Free agency Feb 4</span><span>★</span><span>Draft April 12</span><span>★</span><span>Season 31 tips May 7</span><span>★</span><span>50 games · 15 teams</span><span>★</span><span>Mark your calendar</span><span>★</span><span>Free agency Feb 4</span><span>★</span><span>Draft April 12</span><span>★</span><span>Season 31 tips May 7</span><span>★</span><span>50 games · 15 teams</span><span>★</span><span>Mark your calendar</span><span>★</span><span>Free agency Feb 4</span><span>★</span><span>Draft April 12</span><span>★</span><span>Season 31 tips May 7</span><span>★</span><span>50 games · 15 teams</span><span>★</span></div></div>
+
+<main class="wrap hero">
+  <span class="tag">Offseason · Key Dates</span>
+  <h1>Mark your <mark>calendar</mark></h1>
+ <div class="by"><span>November 22, 2026</span><span class="dot"></span><span>By <b>Hirai</b></span></div>
+
+  <figure class="ph big c" data-alt="2026-27 WNBA offseason"><img src="https://a4.espncdn.com/combiner/i?img=%2Fphoto%2F2021%2F0615%2Fr867612_1296x729_16%2D9.jpg" alt="WNBA offseason key dates" referrerpolicy="no-referrer"><figcaption>2026–27 WNBA offseason</figcaption></figure>
+
+  <div class="kn">
+    <div><b data-days="2027-04-12">–</b><span>Days to the 2027 Draft</span></div>
+    <div><b data-days="2027-05-07">–</b><span>Days to Season 31 tip-off</span></div>
+    <div><b>50</b><span>Games in the new regular season</span></div>
+    <div><b>15</b><span>Teams in the league</span></div>
+  </div>
+
+  <div class="pl-h"><b>Play of the offseason</b><span>2027</span></div>
+  <div class="court" id="court">
+    <svg id="ct" viewBox="0 0 940 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Basketball half court showing the key dates of the 2026-27 WNBA offseason">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+      <rect x="0" y="0" width="940" height="500" fill="#17171a"/>
+      <text class="wm" x="110" y="285">LA HOOPS</text>
+      <g class="ln">
+        <rect x="20" y="20" width="900" height="460"/>
+        <rect x="720" y="170" width="200" height="160"/>
+        <path d="M720 180A70 70 0 0 0 720 320"/>
+        <path d="M720 180A70 70 0 0 1 720 320" stroke-dasharray="7 7"/>
+        <path d="M920 60H740A235 235 0 0 0 740 440H920"/>
+        <path d="M20 170A80 80 0 0 1 20 330"/>
+        <path d="M895 218V282" stroke-width="7"/>
+        <circle cx="878" cy="250" r="13"/>
+      </g>
+      <g id="net" fill="none" stroke="#fff" stroke-width="2" opacity=".9"><path d="M866 258L871 286M878 263V290M890 258L885 286M868 270H888M870 280H886"/></g>
+      <g id="routes"></g>
+      <g id="spots"></g>
+      <text id="swish" x="700" y="205">SWISH!</text>
+      <ellipse id="bsh" rx="18" ry="5" fill="#000" opacity=".45"/>
+      <g id="ball" pointer-events="none">
+        <circle r="21" fill="#f4f4f2" stroke="#0a0a0a" stroke-width="3"/>
+        <path d="M-21 0H21M0 -21V21M-14.8 -14.8C-6 -6 -6 6 -14.8 14.8M14.8 -14.8C6 -6 6 6 14.8 14.8" fill="none" stroke="#0a0a0a" stroke-width="2.3"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sb" aria-live="polite">
+    <div class="d2"><i id="sbMo">Jan</i><b id="sbDy">30</b></div>
+    <div class="info"><span class="bdg" id="sbBdg"></span><h3 id="sbT"></h3><p id="sbP"></p></div>
+    <div class="clk"><small>Shot clock<br>days to go</small><b id="sbClk">–</b></div>
+  </div>
+  <div class="ctrl">
+    <button type="button" id="bPrev">← Pass back</button>
+    <button type="button" id="bNext">Pass →</button>
+    <button type="button" id="bShoot" class="hot">Shoot ↗</button>
+    <button type="button" id="bZoom">Zoom in +</button>
+    <div class="dots" id="dots"></div>
+  </div>
+  <p class="pl-hint">Tap a spot · pass the ball · take the shot · zoom in. Full details below ↓</p>
+
+  <article>
+    <p>Since the Golden State Valkyries made history with their championship win, the 2026 season has officially come to a close. But while fans are still celebrating an unforgettable season, there's already plenty to look forward to.</p>
+    <p>From the upcoming free agency period to the 2027 WNBA Draft and the return of regular szn basketball, it is time to look ahead.</p>
+    <p>Here are the key dates WNBA fans should keep on their radar, including what is officially confirmed and what is still being reported.</p>
+
+    <figure class="pol wide" data-alt="Golden State Valkyries · champions" style="--r:-1.5deg"><img src="https://img.olympics.com/images/image/private/t_s_16_9_g_auto/t_s_w2440/f_auto/primary/mmg4cffj4swbeqkuhqni" alt="Golden State Valkyries celebrate their championship win" referrerpolicy="no-referrer"><figcaption>Golden State Valkyries · history made, 2026 champions<span class="cr">Photo: Ezra Shaw/Getty Images</span></figcaption></figure>
+
+    <div class="ev">
+      <div class="dt"><span class="mo">Jan</span><span class="dy">30</span><span class="rg">– Feb 3, 2027</span></div>
+      <div class="bd">
+        <span class="bdg">Reported</span>
+        <h3>Qualifying offers &amp; Core tags open</h3>
+        <p>The reported free agency window is expected to open with teams issuing qualifying offers and making Core Player designations.</p>
+        <p>A major change is coming to the WNBA free agency system. Under the new Collective Bargaining Agreement (CBA), teams can only designate players with six or fewer years of WNBA service as Core Players. In other words, players who have completed their seventh season will no longer be eligible for this designation, giving them greater freedom to explore their free agency options.</p>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="dt"><span class="mo">Feb</span><span class="dy">4</span><span class="rg">2027 · Wednesday</span></div>
+      <div class="bd">
+        <span class="bdg">Expected</span>
+        <h3>Free agency negotiations begin</h3>
+        <p>The negotiation period is expected to begin on Wednesday, February 4, allowing teams and eligible free agents to discuss potential contracts and explore their options for the upcoming season.</p>
+        <p>With several big names expected to enter the market, this could be one of the most interesting offseasons yet.</p>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="dt"><span class="mo">Feb</span><span class="dy">16</span><span class="rg">2027 · Tuesday</span></div>
+      <div class="bd">
+        <span class="bdg">Reported</span>
+        <h3>Contract signings open</h3>
+        <p>Tuesday, February 16 is the reported date when players can officially begin signing their new contracts following the free-agency negotiation period.</p>
+        <p>Some of the notable names expected to enter the 2027 free-agent market include Napheesa Collier, Kelsey Mitchell, Jackie Young and Kelsey Plum among the unrestricted free agents, while Marine Johannès, Maddy Siegrist and Rae Burrell headline the restricted free-agent group.</p>
+      </div>
+    </div>
+
+    <h2 class="sec">The Projected 2027 Free-Agent Pool</h2>
+    <p>Explore the projected 2027 free-agent pool below, organised by player status and current team.</p>
+    <div class="duo">
+      <figure class="pol" data-alt="Napheesa Collier" style="--r:-3deg"><img src="https://images2.minutemediacdn.com/image/upload/c_crop,x_7,y_0,w_1289,h_725/c_fill,w_1280,ar_16:9,f_auto,q_auto,g_auto/images/voltaxMediaLibrary/mmsport/si/01k6dt2jqr9zag6rmggr.jpg" alt="Napheesa Collier" referrerpolicy="no-referrer"><figcaption>Napheesa Collier · top name on the market<span class="cr">Photo: FOX 9 Minneapolis-St. Paul/YouTube</span></figcaption></figure>
+      <div>
+        <div class="chips"><b>Unrestricted ★</b><span>Napheesa Collier</span><span>Kelsey Mitchell</span><span>Jackie Young</span><span>Kelsey Plum</span></div>
+        <div class="chips r"><b>Restricted ★</b><span>Marine Johannès</span><span>Maddy Siegrist</span><span>Rae Burrell</span></div>
+      </div>
+    </div>
+
+    <div class="fa-tools">
+      <button type="button" id="tabU" class="on">Unrestricted</button>
+      <button type="button" id="tabR">Restricted</button>
+      <input type="search" id="faq" placeholder="Search a player or team…" aria-label="Search free agents">
+    </div>
+    <p class="fa-cnt" id="facnt"></p>
+    <div class="tbl"><table><thead><tr><th>Player</th><th>Pos</th><th>Club</th></tr></thead><tbody id="fabody"></tbody></table></div>
+    <p class="ask">Will they stay with their current teams or take their talents <mark>elsewhere?</mark></p>
+
+    <div class="ev">
+      <div class="dt"><span class="mo">Apr</span><span class="dy">12</span><span class="rg">2027 · Monday</span></div>
+      <div class="bd">
+        <span class="bdg">Draft day</span>
+        <h3>2027 WNBA Draft</h3>
+        <figure class="pol fl" data-alt="JuJu Watkins" style="--r:3deg;--ar:3/2"><img src="https://justwomenssports.com/wp-content/uploads/2024/03/GettyImages-1777334153-scaled-e1699975546675-1536x1024.jpg" alt="JuJu Watkins" referrerpolicy="no-referrer"><figcaption>JuJu Watkins · the 2027 talking point<span class="cr">Photo: Michael Hickey/Getty Images</span></figcaption></figure>
+        <p>The next generation of WNBA talent is getting ready for its moment. <a href="https://tempo.wnba.com/news/toronto-tempo-win-number-one-pick-in-2027-wnba-draft" target="_blank" rel="noopener noreferrer">The Toronto Tempo have officially secured the No. 1 overall pick after winning the 2027 Draft Lottery on November 15.</a> They will make the first selection when the Draft takes place on Monday, April 12, 2027.</p>
+        <p>Toronto securing the top pick has already sparked plenty of discussion among basketball fans. <a href="https://sports.yahoo.com/articles/sandy-brondello-reacts-toronto-tempo-123249514.html" target="_blank" rel="noopener noreferrer">USC star JuJu Watkins has become a major talking point</a>, with some fans urging her to remain at USC rather than enter the 2027 Draft and potentially join Toronto.</p>
+        <p>Meanwhile, <a href="https://x.com/cisabelg/status/2122785156419534875?s=20" target="_blank" rel="noopener noreferrer">Notre Dame guard Hannah Hidalgo has made her ambitions clear. She wants to become the No. 1 overall pick and has openly expressed excitement about the possibility of joining the Toronto Tempo.</a></p>
+        <p>With Watkins' draft decision still uncertain and other top prospects eager to make their mark, the race for the first selection is already generating plenty of excitement.</p>
+      </div>
+    </div>
+
+    <div class="ev">
+      <div class="dt"><span class="mo">May</span><span class="dy">7</span><span class="rg">– Oct 24, 2027</span></div>
+      <div class="bd">
+        <span class="bdg">Expected · per ESPN</span>
+        <h3>Season 31 tips off</h3>
+        <p>The WNBA is gearing up for Season 31, and things are about to get bigger. According to ESPN reports, the 2027 season is expected to tip off on Friday, May 7, 2027, with the season potentially running through Sunday, October 24, 2027, including the playoffs.</p>
+        <p>And here is the big change:</p>
+      </div>
+    </div>
+
+    <div class="stamp">50 games.<br>15 teams.<br><span>Zero slowing down.</span></div>
+    <div class="duo flip">
+      <div>
+        <p>The league is officially expanding the regular season from 44 to 50 games, giving fans even more basketball, bigger matchups and more chances for teams to make their mark.</p>
+        <p>More games. More rivalries. More history waiting to happen.</p>
+        <p>The full 2027 schedule is still under wraps. Stay tuned.</p>
+      </div>
+      <figure class="pol" data-alt="Caitlin Clark" style="--r:3deg"><img src="https://s.yimg.com/lo/mysterio/api/6891cf5df5076e355ce26e05cb082e14da77507d0ed2cc93a44de043edee0df2/lightyear_networkapi/resizefill_w960%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fhitc_articles_832%2F3cab9f24b131fc73b9c5997b596af5f6.jpg" alt="Caitlin Clark" referrerpolicy="no-referrer"><figcaption><span class="cr">Photo: Jeffrey Brown/Icon Sportswire via Getty Images</span></figcaption></figure>
+    </div>
+
+    <div class="src">
+      <b>Sources</b>
+      <a href="https://www.wnba.com/news/wnba-expands-to-50-game-regular-season?" target="_blank" rel="noopener noreferrer">WNBA</a>
+      <a href="https://www.cbssports.com/wnba/news/wnba-free-agency-101-faqs-players-salaries/" target="_blank" rel="noopener noreferrer">CBS Sports</a>
+      <a href="https://www.nbcsports.com/wnba/news/2026-27-wnba-offseason-schedule-key-dates-free-agency-draft-and-everything-you-need-to-know" target="_blank" rel="noopener noreferrer">NBC Sports</a>
+      <a href="https://frontofficesports.com/article/inside-the-wnbas-tentative-deal-7m-cap-path-to-ratification/" target="_blank" rel="noopener noreferrer">Front Office Sports</a>
+      <a href="https://www.spotrac.com/wnba/free-agents/available/_/year/2027" target="_blank" rel="noopener noreferrer">Spotrac</a>
+      <a href="https://bleacherreport.com/articles/25532799-new-wnba-rumors-2027-season-schedule-reveal-start-end-dates-record-50-game-campaign" target="_blank" rel="noopener noreferrer">Bleacher Report</a>
+    </div>
+  </article>
+</main>
+
+<section class="more" aria-labelledby="mh">
+  <div class="wrap">
+    <h2 id="mh">More from <span>LA</span> NEWS</h2>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+<footer class="ft">
+  <div class="ft-tape" aria-hidden="true"><div><span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span><span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span><span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span><span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span></div></div>
+  <div class="wrap">
+    <section class="ab" aria-labelledby="abh">
+      <span class="ab-tag">About us</span>
+      <h3 id="abh">The name, <em>explained.</em></h3>
+      <div class="ab-eq">
+        <div class="ab-card la">
+          <span class="ab-lang">French</span>
+          <div class="ab-w">LA</div>
+          <p class="ab-def">The feminine form of “the”.</p>
+        </div>
+        <div class="ab-op" aria-hidden="true">+</div>
+        <div class="ab-card hp">
+          <span class="ab-lang">English</span>
+          <div class="ab-w">HOOPS</div>
+          <p class="ab-def">Basketball. The game, the culture, the passion.</p>
+        </div>
+      </div>
+      <div class="ab-main">
+        <span class="ab-lang">= What we are</span>
+        <div class="ab-w"><span>LA</span> HOOPS</div>
+        <p class="ab-def">An independent women's basketball media and journalism platform, blending sports journalism, visual storytelling and interactive digital experiences.</p>
+      </div>
+    </section>
+    <div class="ft-grid">
+      <div>
+        <h4>Go places</h4>
+        <p class="sub">Pick a lane.</p>
+        <ul class="ft-links">
+          <li><a href="https://justwomenssports.com/"><small>01</small>Home</a></li>
+          <li><a href="https://justwomenssports.com/"><small>02</small>News</a></li>
+          <li><a href="https://justwomenssports.com/"><small>03</small>WNBA</a></li>
+          <li><a href="https://justwomenssports.com/"><small>04</small>Unrivaled</a></li>
+          <li><a href="https://justwomenssports.com/"><small>05</small>Project B</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay connected with us</h4>
+        <p class="sub">Game takes, new drops, no cap.</p>
+        <a class="stk" href="https://www.instagram.com/lahoops.co?fqnt=MXFiZDE4bmZtNmJqNw==" target="_blank" rel="noopener noreferrer" aria-label="LA Hoops on Instagram"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></i><span><b>Instagram</b><small>@lahoops.co</small></span></a>
+        <a class="stk b" href="https://www.threads.com/@lahoops.co" target="_blank" rel="noopener noreferrer" aria-label="LA Hoops on Threads"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.2 10.6C16.8 7.6 15 6 12 6c-3.1 0-5 2.2-5 6s1.9 6 5 6c2.4 0 4-1.2 4-3 0-2-1.8-2.8-3.7-2.8-1.6 0-2.6.7-2.6 1.7 0 .9.8 1.5 1.8 1.5 1.9 0 3-1.3 3.1-4.3z"/></svg></i><span><b>Threads</b><small>@lahoops.co</small></span></a>
+      </div>
+    </div>
+    <div class="copy"><span class="legal">© 2026 LA Hoops. All rights reserved. LA Hoops is an independent basketball platform and is not affiliated with or endorsed by any league, team, player, or media organization.</span><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></div>
+  </div>
+</footer>
+
+<script>
+/* ===== EDIT: free-agent lists. One line per club:  Club | Player Pos; Player Pos; ... ===== */
+var UFA="Minnesota Lynx|Napheesa Collier F;Aari McDonald G\nGolden State Valkyries|Aminata Gueye F;Tiffany Hayes G;Kayla Thornton F\nLas Vegas Aces|Kierstan Bell G;Kalani Brown C;Cheyenne Parker-Tyus F;NaLyssa Smith F;Stephanie Talbot F;Brianna Turner F;Mai Yamamoto G;Jackie Young G\nAtlanta Dream|DeWanna Bonner F;Shatori Walker-Kimbrough G\nWashington Mystics|Betnijah Laney-Hamilton G\nIndiana Fever|Sophie Cunningham G;Tyasha Harris G;Myisha Hines-Allen F;Kelsey Mitchell G;Mercedes Russell C\nDallas Wings|Alysha Clark F;Kitija Laksa G;Odyssey Sims G\nNew York Liberty|Rebecca Allen G;Anneli Maley F\nPortland Fire|Amy Okonkwo F;Karlie Samuelson G\nPhoenix Mercury|Kelsey Plum G\nChicago Sky|Rachel Banham G;DiJonai Carrington G;Natasha Cloud G;Aicha Coulibaly G;Morgan Maly G\nLos Angeles Sparks|Emma Cannon F;Nneka Ogwumike F\nToronto Tempo|Ornella Bankole F;Temi Fágbénlé C;Zaay Green G;Isabelle Harrison F;Kia Nurse G\nConnecticut Sun|Kennedy Burke G;Brittney Griner C\nSeattle Storm|Stefanie Dolson C";
+var RFA="Minnesota Lynx|Maya Caldwell G\nGolden State Valkyries|Laeticia Amihere C;Cecilia Zandalasini F\nDallas Wings|Haley Jones G;Awak Kuier F;Li Yueru C;Maddy Siegrist F\nNew York Liberty|Rebekah Gardner G;Marine Johannès G\nPortland Fire|Emily Engstler F\nLos Angeles Sparks|Rae Burrell G\nToronto Tempo|Nyara Sabally F\nConnecticut Sun|Diamond Miller G\nSeattle Storm|Zia Cooke G;Jade Melbourne G";
+var STARS=['Napheesa Collier','Kelsey Mitchell','Jackie Young','Kelsey Plum','Marine Johannès','Maddy Siegrist','Rae Burrell'];
+function parse(t){var o=[];t.split('\n').forEach(function(l){var p=l.split('|'),club=p[0];p[1].split(';').forEach(function(x){var k=x.lastIndexOf(' ');o.push({n:x.slice(0,k),pos:x.slice(k+1),club:club})})});return o}
+var FA={u:parse(UFA),r:parse(RFA)},cur='u';
+var body=document.getElementById('fabody'),cnt=document.getElementById('facnt'),q=document.getElementById('faq');
+function render(){
+  var s=q.value.trim().toLowerCase(),rows=FA[cur].filter(function(r){return !s||(r.n+' '+r.club).toLowerCase().indexOf(s)>-1});
+  body.innerHTML='';
+  rows.forEach(function(r){
+    var tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td'),c=document.createElement('td');
+    a.className='n';a.textContent=r.n;if(STARS.indexOf(r.n)>-1){var st=document.createElement('i');st.textContent='★';a.appendChild(st)}
+    b.className='p';var sp=document.createElement('span');sp.textContent=r.pos;b.appendChild(sp);
+    c.textContent=r.club;tr.appendChild(a);tr.appendChild(b);tr.appendChild(c);body.appendChild(tr)});
+  if(!rows.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.className='none';td.textContent='No match. Try another name or team.';tr.appendChild(td);body.appendChild(tr)}
+  cnt.textContent=(cur==='u'?'Unrestricted':'Restricted')+' free agents · '+rows.length+' of '+FA[cur].length;
+}
+function tab(k){cur=k;document.getElementById('tabU').className=k==='u'?'on':'';document.getElementById('tabR').className=k==='r'?'on':'';render()}
+document.getElementById('tabU').onclick=function(){tab('u')};
+document.getElementById('tabR').onclick=function(){tab('r')};
+q.addEventListener('input',render);render();
+/* countdowns */
+document.querySelectorAll('[data-days]').forEach(function(e){
+  var p=e.getAttribute('data-days').split('-'),t=new Date(+p[0],+p[1]-1,+p[2]),n=new Date();n.setHours(0,0,0,0);
+  var d=Math.round((t-n)/864e5);e.textContent=d>0?d:(d===0?'Today':'Done');
+});
+/* ===== basketball court timeline ===== */
+(function(){
+var NS='http://www.w3.org/2000/svg';
+/* EDIT: x,y = place on the court · date = [year, month, day] */
+var SP=[
+ {x:110,y:390,mo:'Jan',dy:30,date:[2027,1,30],bdg:'Reported · Jan 30 – Feb 3',t:'Qualifying offers & Core tags open',p:'Teams issue qualifying offers and Core Player designations. Under the new CBA, only players with six or fewer years of service can be tagged.'},
+ {x:245,y:135,mo:'Feb',dy:4,date:[2027,2,4],bdg:'Expected',t:'Free agency negotiations begin',p:'Wednesday: teams and eligible free agents can start talking contracts and exploring options.'},
+ {x:395,y:370,mo:'Feb',dy:16,date:[2027,2,16],bdg:'Reported',t:'Contract signings open',p:'Tuesday: players can officially sign. Names to watch: Collier, Mitchell, Young, Plum, Johannès, Siegrist, Burrell.'},
+ {x:545,y:140,mo:'Apr',dy:12,date:[2027,4,12],bdg:'Draft day',t:'2027 WNBA Draft',p:'Monday: the Toronto Tempo make the No. 1 pick. All eyes on JuJu Watkins and Hannah Hidalgo.'},
+ {x:655,y:360,mo:'May',dy:7,date:[2027,5,7],bdg:'Expected · per ESPN',t:'Season 31 tips off',p:'Friday: the new 50-game, 15-team regular season gets going.'},
+ {x:790,y:120,mo:'Oct',dy:24,date:[2027,10,24],bdg:'Potential end',t:'Season could wrap',p:'Sunday: the possible final day of the season, playoffs included.'}
+];
+var RIM={x:878,y:250};
+var svg=document.getElementById('ct'),court=document.getElementById('court'),spotsG=document.getElementById('spots'),routes=document.getElementById('routes');
+var ball=document.getElementById('ball'),bsh=document.getElementById('bsh'),net=document.getElementById('net'),swish=document.getElementById('swish');
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function unit(dx,dy){var l=Math.sqrt(dx*dx+dy*dy)||1;return{x:dx/l,y:dy/l}}
+/* routes (playbook arrows) */
+for(var i=0;i<SP.length;i++){
+  var a=SP[i],b=i<SP.length-1?SP[i+1]:{x:RIM.x-6,y:RIM.y},side=(i%2?-1:1)*55;
+  var c={x:(a.x+b.x)/2,y:(a.y+b.y)/2+side},u1=unit(c.x-a.x,c.y-a.y),u2=unit(b.x-c.x,b.y-c.y),gap=i<SP.length-1?36:34,gap2=i<SP.length-1?40:22;
+  var s={x:a.x+u1.x*36,y:a.y+u1.y*36},e={x:b.x-u2.x*gap2,y:b.y-u2.y*gap2};
+  routes.appendChild(el('path',{'class':'rt',d:'M'+s.x+' '+s.y+' Q'+c.x+' '+c.y+' '+e.x+' '+e.y,'marker-end':'url(#ar)'}));
+}
+/* spots */
+var gs=[];
+SP.forEach(function(p,i){
+  var g=el('g',{'class':'sp',tabindex:'0',role:'button','aria-label':p.mo+' '+p.dy+': '+p.t,transform:'translate('+p.x+' '+p.y+')'});
+  g.appendChild(el('circle',{'class':'r',r:'30'}));
+  var d=el('text',{'class':'dn',y:'16'});d.textContent=p.dy;g.appendChild(d);
+  var m=el('text',{'class':'mn',y:'-8'});m.textContent=p.mo;g.appendChild(m);
+  g.addEventListener('click',function(){user();go(i)});
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();user();go(i)}});
+  spotsG.appendChild(g);gs.push(g);
+});
+/* dots */
+var dots=document.getElementById('dots'),ds=[];
+SP.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Go to '+p.mo+' '+p.dy);b.onclick=function(){user();go(i)};dots.appendChild(b);ds.push(b)});
+/* state */
+var idx=0,busy=false,zoomed=window.innerWidth<=640,autoOn=true,tm=null;
+function bpos(i){return{x:SP[i].x+40,y:SP[i].y+32}}
+var p={x:bpos(0).x,y:bpos(0).y,s:1,r:0,g:bpos(0).y},A=null;
+var cam={x:0,y:0,w:940,h:500},tg={x:0,y:0,w:940,h:500},run=false;
+function ratio(){return Math.max(.3,court.clientWidth/Math.max(1,court.clientHeight))}
+function view(cx,cy,w){var h=w/ratio(),x=cx-w/2,y=cy-h/2;
+  x=w<=940?Math.max(0,Math.min(940-w,x)):(940-w)/2;y=h<=500?Math.max(0,Math.min(500-h,y)):(500-h)/2;return{x:x,y:y,w:w,h:h}}
+function full(){var r=ratio(),w=Math.max(940,500*r);return view(470,250,w)}
+function focus(i){return view(SP[i].x+20,SP[i].y+10,ratio()<1.2?340:440)}
+function aim(){tg=zoomed?focus(idx):full();kick()}
+function kick(){if(!run){run=true;requestAnimationFrame(loop)}}
+function loop(now){
+  var more=false;
+  if(A){var k=Math.min(1,(now-A.t0)/A.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    p.x=A.f.x+(A.t.x-A.f.x)*e;p.g=A.f.y+(A.t.y-A.f.y)*e;p.y=p.g-Math.sin(Math.PI*k)*A.h;p.s=1+.35*Math.sin(Math.PI*k);p.r=A.sp*e;
+    if(k>=1){var d=A.done;A=null;p.s=1;p.r=0;p.y=p.g;if(d)d()}else more=true}
+  ['x','y','w','h'].forEach(function(q){var df=tg[q]-cam[q];if(Math.abs(df)>.3){cam[q]+=df*.13;more=true}else cam[q]=tg[q]});
+  svg.setAttribute('viewBox',cam.x+' '+cam.y+' '+cam.w+' '+cam.h);
+  ball.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+p.r+') scale('+p.s+')');
+  bsh.setAttribute('cx',p.x+4);bsh.setAttribute('cy',p.g+22);bsh.setAttribute('rx',18*(2-p.s));
+  if(more||A)requestAnimationFrame(loop);else run=false;
+}
+function fly(to,dur,h,sp,done){A={f:{x:p.x,y:p.g},t:to,dur:dur,h:h,sp:sp,t0:performance.now(),done:done};kick()}
+function ui(){
+  var s=SP[idx];
+  gs.forEach(function(g,i){g.setAttribute('class','sp'+(i===idx?' on':''))});
+  ds.forEach(function(b,i){b.className=i===idx?'on':''});
+  document.getElementById('sbMo').textContent=s.mo;document.getElementById('sbDy').textContent=s.dy;
+  document.getElementById('sbBdg').textContent=s.bdg;document.getElementById('sbT').textContent=s.t;document.getElementById('sbP').textContent=s.p;
+  var n=new Date();n.setHours(0,0,0,0);var d=Math.round((new Date(s.date[0],s.date[1]-1,s.date[2])-n)/864e5);
+  document.getElementById('sbClk').textContent=d>0?d:(d===0?'Today':'Done');
+}
+function go(i){if(busy)return;idx=(i+SP.length)%SP.length;ui();fly(bpos(idx),700,90,360);aim()}
+function shoot(){
+  if(busy)return;busy=true;var back=bpos(idx);
+  tg=view(790,250,ratio()<1.2?420:520);kick();
+  fly({x:RIM.x,y:RIM.y-4},950,170,540,function(){
+    net.setAttribute('class','wig');swish.style.opacity=1;swish.style.transition='none';
+    setTimeout(function(){net.setAttribute('class','')},750);
+    fly({x:RIM.x,y:RIM.y+70},380,0,0,function(){
+      setTimeout(function(){swish.style.transition='opacity .6s';swish.style.opacity=0},500);
+      fly(back,850,100,360,function(){busy=false;aim()});
+    });
+  });
+}
+function user(){autoOn=false;if(tm){clearInterval(tm);tm=null}}
+document.getElementById('bNext').onclick=function(){user();go(idx+1)};
+document.getElementById('bPrev').onclick=function(){user();go(idx-1)};
+document.getElementById('bShoot').onclick=function(){user();shoot()};
+var bz=document.getElementById('bZoom');
+function zl(){bz.textContent=zoomed?'Zoom out −':'Zoom in +'}
+bz.onclick=function(){user();zoomed=!zoomed;zl();aim()};
+court.setAttribute('tabindex','0');
+court.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();user();go(idx+1)}else if(e.key==='ArrowLeft'){e.preventDefault();user();go(idx-1)}});
+window.addEventListener('resize',function(){aim()});
+if(window.ResizeObserver)new ResizeObserver(function(){aim()}).observe(court);
+ui();zl();cam=tg=full();if(zoomed)tg=focus(idx);cam=full();aim();
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){tm=setInterval(function(){if(autoOn&&!busy)go(idx+1)},5200)}
+})();
+
+/* ===== EDIT: the "More from LA NEWS" cards =====
+   img: picture address · title: short title · date: small text · url: link (leave '' for a coming-soon card) */
+var MORE=[
+  {img:'https://www.aljazeera.com/wp-content/uploads/2026/10/AFP__20261017__2300712802__v1__HighRes__2026WnbaFinalsGameOne-1792304686.jpg?resize=770%2C513&quality=80',title:'The Valkyries’ teamwork to chase the dream',date:'19 September, 2026',url:''},
+  {img:'https://justwomenssports.com/wp-content/uploads/2026/05/GettyImages-2275527189-1024x855.jpg',title:'Toronto shocks the league, claims the No.1 pick',date:'18 November, 2026',url:''},
+  {img:'',title:'Headline goes here',date:'Add date',url:''},
+  {img:'',title:'Headline goes here',date:'Add date',url:''}
+];
+var g=document.getElementById('grid');
+MORE.forEach(function(m){
+  var a=document.createElement(m.url?'a':'div');a.className='card'+(m.url?'':' off');
+  if(m.url){a.href=m.url;a.target='_blank';a.rel='noopener noreferrer'}
+  var im=document.createElement('div');im.className='im';
+  if(m.img){var i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=function(){i.remove();im.classList.add('fail')};i.src=m.img;im.appendChild(i)}else im.classList.add('fail');
+  var tx=document.createElement('div');tx.className='tx';
+  var h=document.createElement('h3');h.textContent=m.title;
+  var t=document.createElement('time');t.textContent=m.date;
+  tx.appendChild(h);tx.appendChild(t);a.appendChild(im);a.appendChild(tx);g.appendChild(a);
+});
+/* if a picture address does not load, show a black-and-white block instead of a broken icon */
+document.querySelectorAll('.ph img,.pol img').forEach(function(i){
+  function f(){if(!i.parentNode)return;i.parentNode.classList.add('fail');i.remove()}
+  i.addEventListener('error',f);if(i.complete&&i.naturalWidth===0)f();
+});
+</script>
+</body></html>
