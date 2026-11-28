@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LA NEWS | WNBA UPDATE</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Jost:ital,wght@1,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=Jost:ital,wght@1,800&family=Oswald:wght@500&display=swap">
 <style>
 :root{--bg:#fff;--fg:#0a0a0a;--mute:#6b6b6b;--line:#0a0a0a;--soft:#f0f0f0}
 [hidden]{display:none!important}
@@ -23,11 +23,28 @@ img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
 
+/* main site header */
+.site-hdr{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:60px;padding:0 16px;background:#000;font-family:Oswald,"Arial Narrow",sans-serif;border-bottom:1px solid #222}
+.site-hdr .logo{flex:none;display:flex;align-items:center;color:#fff;text-decoration:none;font-size:22px}
+.site-hdr .logo svg{height:36px;width:auto;display:block}
+.site-hdr nav{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.site-hdr nav::-webkit-scrollbar{display:none}
+.site-hdr nav a{white-space:nowrap;color:#fff;text-decoration:none;font-size:14px;letter-spacing:1px;
+  padding:6px 11px;border:1px solid transparent;transition:background .2s,color .2s}
+.site-hdr nav a:hover,.site-hdr nav a:focus-visible{border-color:#fff;outline:none}
+.site-hdr nav a.active{background:#fff;color:#000}
+@media (max-width:600px){
+  .site-hdr{gap:8px;padding:0 8px}
+  .site-hdr .logo svg{height:26px}
+  .site-hdr nav a{font-size:12px;padding:5px 8px}
+}
+
 /* top bar */
-.top{background:#0a0a0a;color:#fff;position:sticky;top:0;z-index:10}
+.top{background:#0a0a0a;color:#fff}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;max-width:1100px}
-.logo{display:flex;gap:6px;align-items:baseline;font-family:'Jost','Futura',system-ui,sans-serif;font-style:italic;font-weight:800;font-size:24px;line-height:1}
-.logo i{color:#9b9b97}.logo em{color:#fff;letter-spacing:.06em}
+.top .logo{display:flex;gap:6px;align-items:baseline;font-family:'Jost','Futura',system-ui,sans-serif;font-style:italic;font-weight:800;font-size:24px;line-height:1}
+.top .logo i{color:#9b9b97}.top .logo em{color:#fff;letter-spacing:.06em}
 .bar{width:2px;height:22px;background:rgba(255,255,255,.7)}
 .top b{font-family:'Jost','Futura',system-ui,sans-serif;font-style:italic;font-weight:800;letter-spacing:.16em;font-size:13px;text-transform:uppercase;white-space:nowrap}
 
@@ -251,11 +268,32 @@ blockquote cite a{background:none}
 @media (max-width:760px){.ab-eq{grid-template-columns:1fr}.ab-op{justify-self:center}.ab-main{grid-template-columns:1fr}}
 @media (max-width:760px){.ft-grid{grid-template-columns:1fr}.stk.b{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.ft-tape div{animation:none}}
-@media (max-width:520px){.logo{font-size:18px}.top b{font-size:10.5px;letter-spacing:.1em}.ph{box-shadow:5px 5px 0 #0a0a0a}body{font-size:16px}}
+@media (max-width:520px){.top .logo{font-size:18px}.top b{font-size:10.5px;letter-spacing:.1em}.ph{box-shadow:5px 5px 0 #0a0a0a}body{font-size:16px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="logo" aria-label="LA NEWS"><i>LA</i><em>NEWS</em></span><i class="bar"></i><b>WNBA UPDATE</b></div></header>
+<header class="site-hdr">
+  <a class="logo" href="#" data-page="home" target="_self">
+    <svg viewBox="0 0 622 174" role="img" aria-label="LA HOOPS">
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#bbb"/><stop offset="1" stop-color="#eee"/>
+      </linearGradient>
+      <path fill="url(#g)" fill-rule="evenodd" d="M1,3 6,86 2,106 2,121 4,142 8,150 21,154 40,154 70,151 86,152 87,153 89,164 94,168 110,173 127,173 130,171 132,166 133,150 137,131 140,127 144,126 148,130 147,162 150,170 158,172 174,174 184,172 191,167 193,155 181,95 176,46 173,38 166,31 159,27 146,25 130,26 117,30 112,36 107,50 103,78 97,102 78,100 61,103 55,108 53,120 50,122 47,118 47,108 50,101 51,48 56,26 56,5 52,0 36,2 30,0 17,0ZM144,73 146,102 141,104 138,101Z"/>
+      <path fill="#fff" fill-rule="evenodd" d="M217,70 201,168 220,168 228,124 262,124 262,130 256,168 275,168 290,70 271,70 264,108 230,108 230,106 236,70ZM365,70 352,67 330,69 311,80 299,93 291,111 289,122 289,135 294,151 299,158 307,165 324,170 336,170 348,168 365,158 379,142 387,122 388,110 387,96 379,80ZM352,87 363,95 368,107 368,117 363,132 358,140 346,149 333,152 320,149 313,142 310,134 309,121 313,107 319,97 332,88 342,86ZM464,70 452,67 430,69 412,79 399,92 391,110 388,129 390,142 393,150 404,163 412,168 424,170 436,170 448,168 467,156 480,140 487,120 487,98 480,82 472,74ZM454,88 462,95 467,105 467,120 462,134 454,143 444,150 432,152 420,149 413,142 409,132 409,119 413,106 422,94 432,88 441,86ZM548,74 534,70 501,70 486,168 505,167 512,131 526,131 536,129 544,124 551,117 556,106 558,92 555,81ZM519,85 534,88 537,91 538,98 535,108 530,113 514,115 514,111ZM609,69 601,67 584,69 571,79 565,89 563,98 565,111 572,119 591,128 595,132 596,138 593,146 585,153 574,152 568,146 564,140 553,149 551,152 553,156 565,168 576,170 593,168 606,158 613,148 616,132 614,120 606,112 586,102 583,96 586,88 592,84 602,84 610,91 622,77Z"/>
+    </svg>
+  </a>
+  <nav>
+    <a href="#" data-page="home" target="_self">HOME</a>
+    <a href="#" data-page="news" target="_self">NEWS</a>
+    <a href="#" data-page="wnba" class="active" target="_self">WNBA</a>
+    <a href="#" data-page="unrivaled" target="_self">UNRIVALED</a>
+    <a href="#" data-page="projectb" target="_self">PROJECT B</a>
+    <a href="#" data-page="euro" target="_self">EURO</a>
+    <a href="https://contact-us.lahoops.workers.dev/" data-page="contact" target="_self">CONTACT US</a>
+  </nav>
+</header>
+
+<div class="top"><div class="wrap"><span class="logo" aria-label="LA NEWS"><i>LA</i><em>NEWS</em></span><i class="bar"></i><b>WNBA UPDATE</b></div></div>
 <div class="tape" aria-hidden="true"><div><span>Mark your calendar</span><span>★</span><span>Free agency Feb 4</span><span>★</span><span>Draft April 12</span><span>★</span><span>Season 31 tips May 7</span><span>★</span><span>50 games · 15 teams</span><span>★</span><span>Mark your calendar</span><span>★</span><span>Free agency Feb 4</span><span>★</span><span>Draft April 12</span><span>★</span><span>Season 31 tips May 7</span><span>★</span><span>50 games · 15 teams</span><span>★</span><span>Mark your calendar</span><span>★</span><span>Free agency Feb 4</span><span>★</span><span>Draft April 12</span><span>★</span><span>Season 31 tips May 7</span><span>★</span><span>50 games · 15 teams</span><span>★</span><span>Mark your calendar</span><span>★</span><span>Free agency Feb 4</span><span>★</span><span>Draft April 12</span><span>★</span><span>Season 31 tips May 7</span><span>★</span><span>50 games · 15 teams</span><span>★</span></div></div>
 
 <main class="wrap hero">
@@ -420,55 +458,221 @@ blockquote cite a{background:none}
     <div class="grid" id="grid"></div>
   </div>
 </section>
+
 <footer class="ft">
-  <div class="ft-tape" aria-hidden="true"><div><span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span><span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span><span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span><span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span></div></div>
+
+  <div class="ft-tape" aria-hidden="true">
+    <div>
+      <span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span>
+      <span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span>
+      <span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span>
+      <span class="la">LA</span><span>Hoops</span><span>★</span><span>Where her game becomes art</span><span>★</span>
+    </div>
+  </div>
+
   <div class="wrap">
+
     <section class="ab" aria-labelledby="abh">
       <span class="ab-tag">About us</span>
       <h3 id="abh">The name, <em>explained.</em></h3>
+
       <div class="ab-eq">
+
         <div class="ab-card la">
           <span class="ab-lang">French</span>
           <div class="ab-w">LA</div>
           <p class="ab-def">The feminine form of “the”.</p>
         </div>
+
         <div class="ab-op" aria-hidden="true">+</div>
+
         <div class="ab-card hp">
           <span class="ab-lang">English</span>
           <div class="ab-w">HOOPS</div>
           <p class="ab-def">Basketball. The game, the culture, the passion.</p>
         </div>
+
       </div>
+
       <div class="ab-main">
         <span class="ab-lang">= What we are</span>
         <div class="ab-w"><span>LA</span> HOOPS</div>
-        <p class="ab-def">An independent women's basketball media and journalism platform, blending sports journalism, visual storytelling and interactive digital experiences.</p>
+        <p class="ab-def">
+          An independent women's basketball media and journalism platform,
+          blending sports journalism, visual storytelling and interactive
+          digital experiences.
+        </p>
       </div>
+
     </section>
+
     <div class="ft-grid">
+
       <div>
         <h4>Go places</h4>
         <p class="sub">Pick a lane.</p>
+
         <ul class="ft-links">
-          <li><a href="https://justwomenssports.com/"><small>01</small>Home</a></li>
-          <li><a href="https://justwomenssports.com/"><small>02</small>News</a></li>
-          <li><a href="https://justwomenssports.com/"><small>03</small>WNBA</a></li>
-          <li><a href="https://justwomenssports.com/"><small>04</small>Unrivaled</a></li>
-          <li><a href="https://justwomenssports.com/"><small>05</small>Project B</a></li>
+          <li>
+            <a href="https://justwomenssports.com/" target="_self">
+              <small>01</small>Home
+            </a>
+          </li>
+
+          <li>
+            <a href="https://justwomenssports.com/" target="_self">
+              <small>02</small>News
+            </a>
+          </li>
+
+          <li>
+            <a href="https://justwomenssports.com/" target="_self">
+              <small>03</small>WNBA
+            </a>
+          </li>
+
+          <li>
+            <a href="https://justwomenssports.com/" target="_self">
+              <small>04</small>Unrivaled
+            </a>
+          </li>
+
+          <li>
+            <a href="https://justwomenssports.com/" target="_self">
+              <small>05</small>Project B
+            </a>
+          </li>
+
+          <li>
+            <a href="https://contact-us.lahoops.workers.dev/" target="_self">
+              <small>06</small>CONTACT US
+            </a>
+          </li>
         </ul>
       </div>
+
+
       <div>
         <h4>Stay connected with us</h4>
         <p class="sub">Game takes, new drops, no cap.</p>
-        <a class="stk" href="https://www.instagram.com/lahoops.co?fqnt=MXFiZDE4bmZtNmJqNw==" target="_blank" rel="noopener noreferrer" aria-label="LA Hoops on Instagram"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></i><span><b>Instagram</b><small>@lahoops.co</small></span></a>
-        <a class="stk b" href="https://www.threads.com/@lahoops.co" target="_blank" rel="noopener noreferrer" aria-label="LA Hoops on Threads"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.2 10.6C16.8 7.6 15 6 12 6c-3.1 0-5 2.2-5 6s1.9 6 5 6c2.4 0 4-1.2 4-3 0-2-1.8-2.8-3.7-2.8-1.6 0-2.6.7-2.6 1.7 0 .9.8 1.5 1.8 1.5 1.9 0 3-1.3 3.1-4.3z"/></svg></i><span><b>Threads</b><small>@lahoops.co</small></span></a>
+
+        <a class="stk"
+           href="https://www.instagram.com/lahoops.co?fqnt=MXFiZDE4bmZtNmJqNw=="
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LA Hoops on Instagram">
+
+          <i>
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round">
+
+              <rect x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="5"/>
+
+              <circle cx="12"
+                      cy="12"
+                      r="4.2"/>
+
+              <circle cx="17.4"
+                      cy="6.6"
+                      r="1"
+                      fill="currentColor"
+                      stroke="none"/>
+
+            </svg>
+          </i>
+
+          <span>
+            <b>Instagram</b>
+            <small>@lahoops.co</small>
+          </span>
+
+        </a>
+
+
+        <a class="stk b"
+           href="https://www.threads.com/@lahoops.co"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LA Hoops on Threads">
+
+          <i>
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+              <path d="M17.2 10.6C16.8 7.6 15 6 12 6c-3.1 0-5 2.2-5 6s1.9 6 5 6c2.4 0 4-1.2 4-3 0-2-1.8-2.8-3.7-2.8-1.6 0-2.6.7-2.6 1.7 0 .9.8 1.5 1.8 1.5 1.9 0 3-1.3 3.1-4.3z"/>
+
+            </svg>
+          </i>
+
+          <span>
+            <b>Threads</b>
+            <small>@lahoops.co</small>
+          </span>
+
+        </a>
+
       </div>
+
     </div>
-    <div class="copy"><span class="legal">© 2026 LA Hoops. All rights reserved. LA Hoops is an independent basketball platform and is not affiliated with or endorsed by any league, team, player, or media organization.</span><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button></div>
+
+
+    <!-- UPDATED COPYRIGHT -->
+
+    <div class="copy">
+
+      <span class="legal">
+        © 2026 LA Hoops. All rights reserved. LA Hoops is an independent
+        basketball platform and is not affiliated with or endorsed by any
+        league, team, player, or media organization.
+      </span>
+
+      <button type="button"
+              onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Back to top ↑
+      </button>
+
+    </div>
+
   </div>
+
 </footer>
 
 <script>
+(function(){
+  const LINKS = {
+    home: "",
+    news: "",
+    wnba: "",
+    unrivaled: "",
+    projectb: "",
+    euro: "",
+    contact: "https://contact-us.lahoops.workers.dev/"
+  };
+  const items = document.querySelectorAll(".site-hdr nav a");
+  document.querySelectorAll(".site-hdr a[data-page]").forEach(a => {
+    const page = a.dataset.page;
+    if (LINKS[page]) {
+      a.href = LINKS[page];
+      a.target = "_self";
+    }
+    a.addEventListener("click", e => {
+      if (!LINKS[page]) e.preventDefault();
+      items.forEach(i => i.classList.toggle("active", i.dataset.page === page));
+    });
+  });
+})();
+
 /* ===== EDIT: free-agent lists. One line per club:  Club | Player Pos; Player Pos; ... ===== */
 var UFA="Minnesota Lynx|Napheesa Collier F;Aari McDonald G\nGolden State Valkyries|Aminata Gueye F;Tiffany Hayes G;Kayla Thornton F\nLas Vegas Aces|Kierstan Bell G;Kalani Brown C;Cheyenne Parker-Tyus F;NaLyssa Smith F;Stephanie Talbot F;Brianna Turner F;Mai Yamamoto G;Jackie Young G\nAtlanta Dream|DeWanna Bonner F;Shatori Walker-Kimbrough G\nWashington Mystics|Betnijah Laney-Hamilton G\nIndiana Fever|Sophie Cunningham G;Tyasha Harris G;Myisha Hines-Allen F;Kelsey Mitchell G;Mercedes Russell C\nDallas Wings|Alysha Clark F;Kitija Laksa G;Odyssey Sims G\nNew York Liberty|Rebecca Allen G;Anneli Maley F\nPortland Fire|Amy Okonkwo F;Karlie Samuelson G\nPhoenix Mercury|Kelsey Plum G\nChicago Sky|Rachel Banham G;DiJonai Carrington G;Natasha Cloud G;Aicha Coulibaly G;Morgan Maly G\nLos Angeles Sparks|Emma Cannon F;Nneka Ogwumike F\nToronto Tempo|Ornella Bankole F;Temi Fágbénlé C;Zaay Green G;Isabelle Harrison F;Kia Nurse G\nConnecticut Sun|Kennedy Burke G;Brittney Griner C\nSeattle Storm|Stefanie Dolson C";
 var RFA="Minnesota Lynx|Maya Caldwell G\nGolden State Valkyries|Laeticia Amihere C;Cecilia Zandalasini F\nDallas Wings|Haley Jones G;Awak Kuier F;Li Yueru C;Maddy Siegrist F\nNew York Liberty|Rebekah Gardner G;Marine Johannès G\nPortland Fire|Emily Engstler F\nLos Angeles Sparks|Rae Burrell G\nToronto Tempo|Nyara Sabally F\nConnecticut Sun|Diamond Miller G\nSeattle Storm|Zia Cooke G;Jade Melbourne G";
@@ -606,7 +810,7 @@ var MORE=[
 var g=document.getElementById('grid');
 MORE.forEach(function(m){
   var a=document.createElement(m.url?'a':'div');a.className='card'+(m.url?'':' off');
-  if(m.url){a.href=m.url;a.target='_blank';a.rel='noopener noreferrer'}
+  if(m.url){a.href=m.url;a.target='_self'}
   var im=document.createElement('div');im.className='im';
   if(m.img){var i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=function(){i.remove();im.classList.add('fail')};i.src=m.img;im.appendChild(i)}else im.classList.add('fail');
   var tx=document.createElement('div');tx.className='tx';
